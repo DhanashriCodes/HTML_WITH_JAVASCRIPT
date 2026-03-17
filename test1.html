@@ -1,0 +1,194 @@
+<html>
+
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Hind:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+
+*{
+padding:0;
+margin:0;
+font-family:"Fredoka",'Hind',serif;
+}
+
+body{
+text-align:center;
+background:#eee;
+}
+
+#container{
+width:1080px;
+min-height:1920px;
+position:relative;
+margin:auto;
+
+background-image:url("https://media-zeta.s3.ap-south-1.amazonaws.com/files/20260221/82b2ae13ac7cf2f9e2f8115e2ad87b61_MFUkG_1771691101833.jpeg");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+}
+
+#div-logo{
+width:100%;
+height:500px;
+position:absolute;
+top:100px;
+text-align:center;
+}
+
+#logo{
+width:500px;
+height:500px;
+}
+
+
+/* BUSINESS NAME BOX */
+.businessNameBox{
+width:900px;
+height:160px;
+margin:auto;
+position:relative;
+top:700px;
+overflow:hidden;
+}
+
+#p-businessName{
+width:100%;
+text-align:center;
+font-size:80px;
+color:#1E2A78;
+font-weight:500;
+}
+
+
+/* CATEGORY */
+#p-businessCategory{
+width:100%;
+text-align:center;
+position:relative;
+top:868px;
+font-size:40px;
+color:#2D3A8C;
+font-weight:500;
+opacity:0.9;
+text-shadow:3px 1px black;
+}
+
+
+/* PHONE */
+#dv-phoneinfo{
+width:590px;
+height:100px;
+border-radius:100px;
+background:#fff;
+margin:auto;
+margin-top:970px;
+padding:20px;
+box-shadow:1px 11px 30px rgba(0,0,0,0.25);
+}
+
+#p-phone{
+width:100%;
+text-align:center;
+font-size:60px;
+color:#1B1F5E;
+}
+
+
+/* ADDRESS BOX */
+.addressBox{
+width:950px;
+height:350px; /* FIXED */
+position:absolute;
+bottom: 30px;
+left:65px;
+overflow:hidden;
+}
+
+#h1-address{
+width:100%;
+text-align:center;
+color:white;
+font-weight:500;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div id="container">
+
+<div id="div-logo">
+<img id="logo" src="{{getBrandLogo}}" onerror="this.style.display='none';"/>
+</div>
+
+
+<div class="businessNameBox">
+<p id="p-businessName" class="business-name">
+{{getBrandName}}
+</p>
+</div>
+
+
+<p id="p-businessCategory" class="business-category">
+    {{getBusinessCategory}}
+</p>
+
+
+
+<div id="dv-phoneinfo">
+<p id="p-phone">
+
+<img style="border:5px solid #000;background:#000;border-radius:100px;width:80px;"
+src="https://ezobooks.in/kfi/file/378990/blCY0LQ"/>
+
+<span style="position:relative;bottom:20px;">
+    {{getBusinessPhone}}
+</span>
+
+</p>
+</div>
+
+
+
+<div class="addressBox">
+<h1 id="h1-address" class="business-address">
+ {{getBusinessAddress}}
+
+</h1>
+</div>
+
+
+</div>
+
+<script>
+function fitText(el, max = 80, min = 20) {
+    let size = max;
+    el.style.fontSize = size + "px";
+
+    while (
+        (el.scrollHeight > el.parentElement.clientHeight ||
+         el.scrollWidth > el.parentElement.clientWidth) &&
+        size > min
+    ) {
+        size--;
+        el.style.fontSize = size + "px";
+    }
+}
+
+window.onload = () => {
+    fitText(document.querySelector(".business-name"), 80, 30);
+    fitText(document.querySelector(".business-category"), 50, 10);
+    fitText(document.querySelector(".business-address"), 50, 10);
+};
+</script>
+
+</body>
+
+</html>

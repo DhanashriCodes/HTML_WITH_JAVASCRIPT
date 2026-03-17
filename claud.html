@@ -1,0 +1,212 @@
+<html>
+<head>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Hind:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Fredoka","Hind","Noto Sans Devanagari",sans-serif;
+}
+
+#container{
+width:1080px;
+height:1920px;
+position:relative;
+overflow:hidden;
+}
+
+/* Background */
+
+#bg-image{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* Logo */
+
+#div-logo{
+position:absolute;
+bottom:440px;
+left:50%;
+transform:translateX(-50%);
+z-index:5;
+}
+
+.logo__profile.logoUsage__{
+width:300px;
+display:block;
+object-fit:contain;
+border-radius:10px;
+}
+
+/* Text */
+
+.custom-text{
+position:absolute;
+width:100%;
+text-align:center;
+color:#fff;
+font-size:90px;
+font-weight:600;
+}
+
+.custom-text-small{
+position:absolute;
+width:100%;
+text-align:center;
+color:#fff;
+font-size:90px;
+font-weight:500;
+}
+
+/* Positions */
+
+#text1{
+top:351px;
+}
+
+#text2{
+top:600px;
+}
+
+/* ITEM BOX */
+
+#text3{
+position:absolute;
+top:725px;
+width:900px;
+height:180px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+color:#fff;
+font-size:90px;
+font-weight:550;
+line-height:1.1;
+overflow:hidden;
+word-wrap:break-word;
+}
+
+/* FROM */
+
+#text4{
+top:920px;
+}
+
+/* Business Name */
+
+.business-name-block{
+position:absolute;
+top:1040px;
+width:100%;
+text-align:center;
+}
+
+.business-name{
+font-size:70px;
+font-weight:700;
+color:#ffffff;
+white-space:nowrap;
+max-width:990px;
+margin:auto;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="container">
+
+<img id="bg-image" src="claud.jpg">
+
+<div id="div-logo">
+<img id="logo" class="logo__profile logoUsage__" src="chole_hoouse_logo.jpg">
+</div>
+
+<div id="text1" class="custom-text">
+The sign:
+</div>
+
+<div id="text2" class="custom-text-small">
+You need to get a new
+</div>
+
+<div id="text3">
+Lassi
+</div>
+
+<div id="text4" class="custom-text-small">
+from
+</div>
+
+<div class="business-name-block">
+<div class="business-name" id="businessName">
+CHOLE HOUSE
+</div>
+</div>
+
+</div>
+
+<script>
+
+/* BUSINESS NAME AUTO FIT */
+
+function fitBusinessName(){
+
+const text=document.getElementById("businessName");
+const container=document.getElementById("container");
+
+let fontSize=70;
+let minFont=20;
+
+text.style.fontSize=fontSize+"px";
+
+while(text.scrollWidth > container.clientWidth-80 && fontSize > minFont){
+fontSize--;
+text.style.fontSize=fontSize+"px";
+}
+
+}
+
+/* ITEM TEXT AUTO FIT INSIDE BOX */
+
+function fitItemText(){
+
+const text=document.getElementById("text3");
+
+let fontSize=90;
+let minFont=20;
+
+text.style.fontSize=fontSize+"px";
+
+while((text.scrollHeight > text.clientHeight || text.scrollWidth > text.clientWidth) && fontSize > minFont){
+fontSize--;
+text.style.fontSize=fontSize+"px";
+}
+
+}
+
+window.onload=function(){
+fitBusinessName();
+fitItemText();
+};
+
+</script>
+
+</body>
+</html>

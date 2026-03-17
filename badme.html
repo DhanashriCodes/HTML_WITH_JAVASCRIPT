@@ -1,0 +1,312 @@
+<html>
+
+<head>
+
+<link href="https://media-zeta.s3.ap-south-1.amazonaws.com/files/20260223/bbfafad378900f7cc6f9b5af923b3b27_wUdG8_1771845841284.ttf">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Fredoka","Noto Sans Devanagari",sans-serif;
+}
+
+#container{
+width:1024px;
+height:1024px;
+position:relative;
+}
+
+/* Background */
+
+#bg-image{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* Logo */
+
+#div-logo{
+height:150px;
+width:150px;
+position:absolute;
+top:10px;
+right:10px;
+z-index:3;
+}
+
+.logo{
+width:150px;
+height:150px;
+border-radius:5px;
+display:block;
+object-fit:cover;
+}
+
+.logo-rounded{
+width:150px;
+height:150px;
+border-radius:150px;
+}
+
+/* Brand Box */
+
+.info{
+position:absolute;
+top:32px;
+left:50%;
+transform:translateX(-47%);
+background:black;
+padding:10px 30px;
+border-radius:60px;
+display:inline-flex;
+align-items:center;
+max-width:90%;
+z-index:2;
+}
+
+/* Brand Text */
+
+.bi{
+font-size:28px;
+font-weight:700;
+color:#ffffff;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
+}
+
+/* Caption (NO BOX) */
+#caption{
+position:absolute;
+top:240px;
+left:50%;
+transform:translateX(-50%);
+
+width:709px;
+height:123px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+text-align:center;
+
+font: size 40px;
+color:#0e0c0c;
+line-height:1.3;
+
+word-break:break-word;
+
+z-index:2;
+}
+
+/* Phone */
+
+#dv-info{
+position:absolute;
+left:50%;
+bottom:45px;
+transform:translateX(-50%);
+background:#ffffff;
+padding:8px 30px;
+border-radius:60px;
+z-index:2;
+}
+
+#p-phone{
+display:flex;
+align-items:center;
+gap:15px;
+font-size:32px;
+font-weight:600;
+color:#000;
+}
+
+#p-phone img{
+width:40px;
+height:40px;
+border-radius:100px;
+border:4px solid #000;
+background:#000;
+display:block;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="container">
+
+<!-- Background Image -->
+<img id="bg-image" onerror="this.style.display='none'">
+
+<div id="div-logo">
+
+<img
+id="logo"
+class="logo"
+src="logo.png"
+onerror="this.style.display='none';">
+
+</div>
+
+<!-- BRAND -->
+
+<div class="info">
+
+<p class="bi" id="autoText">
+AKKAD BAKKD BOMBAY BOO
+</p>
+
+</div>
+
+<!-- CAPTION -->
+
+<p id="caption">
+Baad mein Tandoori chicken khatam ho jaati hai.Baad mein Tandoori chicken khatam ho jaati hai.
+
+<!-- PHONE -->
+
+<div id="dv-info">
+
+<p id="p-phone">
+
+<imgaad mein Tandoori chicken khatam ho jaati hai.
+src="https://ezobooks.in/kfi/file/378990/blCY0LQ"
+onerror="this.style.display='none'">
+
+<span>
+{{getBusinessPhone}}
+</span>
+
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+/* Random Background Image */
+
+const backgrounds=[
+"https://media-zeta.s3.ap-south-1.amazonaws.com/files/20260305/c0c2a8fe7348f2eced0035f140803c47_wgkNB_1772712415593.png",
+"https://media-zeta.s3.ap-south-1.amazonaws.com/files/20260305/1586a41c2db9442b337c0f5f02731c07_GihT7_1772712437892.png",
+"https://media-zeta.s3.ap-south-1.amazonaws.com/files/20260305/26af4f154bf08c03212865ca49fa88af_sJuGS_1772712458635.png",
+
+];
+
+const randomBg=backgrounds[Math.floor(Math.random()*backgrounds.length)];
+
+document.getElementById("bg-image").src=randomBg;
+
+
+/* Logo Shape Logic */
+
+const logoType="__profile.logoUsage__";
+
+const logo=document.getElementById("logo");
+
+if(logoType==="rounded"){
+logo.classList.add("logo-rounded");
+}
+else{
+logo.style.borderRadius="5px";
+}
+
+
+/* Hide Empty Brand */
+
+const brandElement=document.getElementById("autoText");
+const brandBox=document.querySelector(".info");
+
+const brandText=brandElement.textContent.trim();
+
+if(!brandText||brandText.includes("{business_name}")){
+brandBox.style.display="none";
+}
+
+
+/* Hide Empty Caption */
+
+const captionElement=document.getElementById("caption");
+
+const captionText=captionElement.textContent.trim();
+
+if(!captionText||captionText.includes("{caption}")){
+captionElement.style.display="none";
+}
+
+
+/* Brand Auto Shrink */
+
+function fitBrandText(){
+
+const text=document.getElementById("autoText");
+const box=document.querySelector(".info");
+
+let maxFont=26;
+let minFont=14;
+
+let fontSize=maxFont;
+
+text.style.fontSize=fontSize+"px";
+
+while(
+text.scrollWidth>box.clientWidth-40
+&& fontSize>minFont
+){
+fontSize--;
+text.style.fontSize=fontSize+"px";
+}
+
+}
+
+
+/* Caption Auto Shrink */
+
+function fitCaptionText(){
+
+const text=document.getElementById("caption");
+
+const maxFont=40;
+const minFont=20;
+
+let fontSize=maxFont;
+
+text.style.fontSize=fontSize+"px";
+
+while(
+(text.scrollHeight>text.clientHeight || text.scrollWidth>text.clientWidth)
+&& fontSize>minFont
+){
+fontSize--;
+text.style.fontSize=fontSize+"px";
+}
+
+}
+
+
+/* Load */
+
+window.onload=function(){
+
+fitBrandText();
+fitCaptionText();
+
+};
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Fredoka","Noto Sans Devanagari",sans-serif;
+}
+
+body{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:20px;
+padding:20px;
+background:#f3f3f3;
+}
+
+#container{
+width:1080px;
+height:1920px;
+position:relative;
+overflow:hidden;
+background:white;
+}
+
+/* Background */
+
+#bg-image{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:contain;
+}
+
+/* Logo */
+
+#div-logo{
+position:absolute;
+top:20px;
+right:20px;
+z-index:3;
+}
+
+.logo{
+width:200px;
+border-radius:5px;
+display:block;
+object-fit:cover;
+}
+
+/* Rounded Logo */
+
+.logo-rounded{
+width:200px;
+height:200px;
+border-radius:50%;
+object-fit:cover;
+}
+
+/* BUSINESS NAME BOX */
+
+.businessNameBox{
+width:900px;
+height:160px;
+margin:auto;
+position:relative;
+top:1595px;
+overflow:hidden;
+}
+
+#p-businessName{
+width:100%;
+text-align:center;
+font-size:67px;
+color:#520023;
+font-weight:500;
+word-break:break-word;
+line-height:1.1;
+}
+
+/* Phone */
+
+#dv-info{
+position:absolute;
+left:50%;
+bottom:378px;
+transform:translateX(-50%);
+background:#ffffff;
+padding:8px 30px;
+border-radius:60px;
+z-index:2;
+}
+
+#p-phone{
+display:flex;
+align-items:center;
+gap:15px;
+font-size:32px;
+font-weight:600;
+color:#520023;
+}
+
+#p-phone img{
+width:40px;
+height:40px;
+border-radius:100px;
+border:4px solid #000;
+background:#000;
+display:block;
+}
+
+/* Download Button */
+
+#downloadBtn{
+padding:18px 40px;
+font-size:28px;
+border:none;
+border-radius:50px;
+background:#520023;
+color:white;
+cursor:pointer;
+box-shadow:0 8px 25px rgba(0,0,0,0.3);
+}
+
+#downloadBtn:hover{
+background:#7a0035;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="container">
+
+<img 
+id="bg-image" 
+src="https://media-zeta.s3.ap-south-1.amazonaws.com/files/20260304/a390c05ba249de97d26bdc3a3728a4f9_QKA7f_1772626972029.png"
+onerror="this.style.display='none'">
+
+<div id="div-logo">
+<img
+id="logo"
+class="logo"
+src="mehndi_logo.png"
+onerror="this.style.display='none';">
+</div>
+
+<!-- BUSINESS NAME -->
+
+<div class="businessNameBox">
+<p id="p-businessName" class="business-name">
+@mehendi_nails_by_anujaa
+</p>
+</div>
+
+<!-- PHONE -->
+
+<div id="dv-info">
+<p id="p-phone">
+<img
+src="https://ezobooks.in/kfi/file/378990/blCY0LQ"
+onerror="this.style.display='none'">
+
+<span>
+9702780380
+</span>
+</p>
+</div>
+
+</div>
+
+<button id="downloadBtn">Download Image</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script>
+
+/* Logo Shape Logic */
+
+const logoType="__profile.logoUsage__";
+const logo=document.getElementById("logo");
+
+if(logoType==="rounded"){
+logo.classList.add("logo-rounded");
+}else if(logoType==="original"){
+logo.style.borderRadius="5px";
+}else{
+logo.style.borderRadius="5px";
+}
+
+/* Download Image Script */
+
+document.getElementById("downloadBtn").addEventListener("click",function(){
+
+html2canvas(document.querySelector("#container"),{
+scale:2
+}).then(function(canvas){
+
+const link=document.createElement("a");
+link.download="output.png";
+link.href=canvas.toDataURL("image/png");
+link.click();
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>

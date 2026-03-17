@@ -1,0 +1,260 @@
+```html
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Fredoka","Noto Sans Devanagari",sans-serif;
+}
+
+body{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+min-height:100vh;
+background:#f2f2f2;
+}
+
+/* Poster */
+
+#container{
+width:1024px;
+height:1024px;
+position:relative;
+overflow:hidden;
+}
+
+/* Background Image */
+
+#bg-image{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+top:0;
+left:0;
+z-index:0;
+}
+
+/* Logo */
+
+#div-logo{
+position:absolute;
+top:20px;
+right:20px;
+z-index:3;
+}
+
+.logo{
+width:150px;
+border-radius:20px;
+display:block;
+object-fit:cover;
+}
+
+.logo-rounded{
+width:150px;
+height:150px;
+border-radius:150px;
+}
+
+/* Phone Box */
+
+#dv-info{
+position:absolute;
+left:50%;
+bottom:120px;
+transform:translateX(-50%);
+background:#ffffff;
+padding:8px 30px;
+border-radius:60px;
+z-index:2;
+}
+
+#p-phone{
+display:flex;
+align-items:center;
+gap:15px;
+font-size:32px;
+font-weight:600;
+color:#000;
+}
+
+#p-phone img{
+width:40px;
+height:40px;
+border-radius:100px;
+border:4px solid #000;
+background:#000;
+display:block;
+}
+
+/* Brand Box */
+
+.info{
+position:absolute;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+background:black;
+padding:14px 30px;
+border-radius:60px;
+width:700px;
+height:80px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+z-index:2;
+}
+
+.bi{
+font-size:40px;
+font-weight:700;
+color:#ffffff;
+text-align:center;
+line-height:1.2;
+word-break:break-word;
+white-space:normal;
+}
+
+/* Download Button */
+
+#downloadBtn{
+margin-top:25px;
+padding:12px 25px;
+font-size:18px;
+border:none;
+background:black;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="container">
+
+<img
+id="bg-image"
+src="greeting.png"
+crossorigin="anonymous"
+/>
+
+<div id="div-logo">
+<img
+id="logo"
+class="logo"
+src="aa_logo.png"
+crossorigin="anonymous"
+onerror="this.style.display='none';">
+</div>
+
+<div id="dv-info">
+<p id="p-phone">
+
+<img
+src="https://ezobooks.in/kfi/file/378990/blCY0LQ"
+crossorigin="anonymous">
+
+<span>
+9326402312
+</span>
+
+</p>
+</div>
+
+<div class="info">
+<p class="bi" id="autoText">
+@the-mehendi_soul.aarti
+</p>
+</div>
+
+</div>
+
+<button id="downloadBtn" onclick="downloadImage()">
+Download Image
+</button>
+
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+<script>
+
+/* Logo Shape */
+
+const logoType="__profile.logoUsage__";
+const logo=document.getElementById("logo");
+
+if(logoType==="rounded"){
+logo.classList.add("logo-rounded");
+}else{
+logo.style.borderRadius="5px";
+}
+
+/* Auto Fit Brand Text */
+
+function fitBrandText(){
+
+const text=document.getElementById("autoText");
+const box=document.querySelector(".info");
+
+let maxFont=30;
+let minFont=12;
+
+let fontSize=maxFont;
+
+text.style.fontSize=fontSize+"px";
+
+while(
+(text.scrollWidth>box.clientWidth-40 || text.scrollHeight>box.clientHeight)
+&& fontSize>minFont
+){
+fontSize--;
+text.style.fontSize=fontSize+"px";
+}
+
+}
+
+window.onload=function(){
+fitBrandText();
+};
+
+/* Download */
+
+function downloadImage(){
+
+html2canvas(document.querySelector("#container"),{
+useCORS:true,
+allowTaint:true,
+scale:3
+}).then(canvas=>{
+
+const link=document.createElement("a");
+link.download="poster.png";
+link.href=canvas.toDataURL("image/png");
+link.click();
+
+});
+
+}
+
+</script>
+
+</body>
+
+</html>
+```

@@ -1,0 +1,256 @@
+<html>
+
+<head>
+
+<link href="https://media-zeta.s3.ap-south-1.amazonaws.com/files/20260223/bbfafad378900f7cc6f9b5af923b3b27_wUdG8_1771845841284.ttf">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Fredoka","Noto Sans Devanagari",sans-serif;
+}
+
+#container{
+width:1024px;
+height:1024px;
+position:relative;
+}
+
+/* Background */
+
+#bg-image{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* Logo */
+
+#div-logo{
+height:150px;
+width:150px;
+position:absolute;
+top:10px;
+right:10px;
+z-index:3;
+}
+
+/* Default = Original */
+
+.logo__profile.logoUsage__{
+width:150px;
+height:150px;
+border-radius:5px;
+display:block;
+object-fit:cover;
+}
+
+/* Rounded Logo */
+
+.logo-rounded{
+width:150px;
+height:150px;
+border-radius:150px;
+}
+
+
+/* Brand Box */
+
+.info{
+position:absolute;
+bottom:20px;
+left:50%;
+transform:translateX(-47%);
+background:black;
+padding:10px 30px;
+border-radius:60px;
+display:inline-flex;
+align-items:center;
+max-width:90%;
+z-index:2;
+}
+
+
+/* Brand Text */
+
+.bi{
+font-size:28px;
+font-weight:700;
+color:#ffffff;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
+}
+
+
+/* Phone */
+
+#dv-info{
+position:absolute;
+left:50%;
+bottom:110px;
+transform:translateX(-50%);
+background:#ffffff;
+padding:8px 30px;
+border-radius:60px;
+z-index:2;
+}
+
+#p-phone{
+display:flex;
+align-items:center;
+gap:15px;
+font-size:32px;
+font-weight:600;
+color:#000;
+}
+
+#p-phone img{
+width:40px;
+height:40px;
+border-radius:100px;
+border:4px solid #000;
+background:#000;
+display:block;
+}
+
+</style>
+
+</head>
+
+
+
+<body>
+
+<div id="container">
+
+<!-- Single Background Image -->
+<img 
+id="bg-image" 
+src="https://media-zeta.s3.ap-south-1.amazonaws.com/files/20260305/f62adba7f0bc7016742e4a956b5a0eab_BOVIy_1772693486113.png"
+onerror="this.style.display='none'">
+
+<div id="div-logo">
+
+<img
+id="logo"
+class="logo__profile.logoUsage__"
+src="{{getBrandLogo}}"
+onerror="this.style.display='none';">
+
+</div>
+
+
+
+<div id="dv-info">
+
+<p id="p-phone">
+
+<img
+src="https://ezobooks.in/kfi/file/378990/blCY0LQ"
+onerror="this.style.display='none'">
+
+<span>
+{{getBusinessPhone}}
+</span>
+
+</p>
+
+</div>
+
+
+
+<div class="info">
+
+<p class="bi" id="autoText">
+{{getBrandName}}
+</p>
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+/* Logo Shape Logic */
+
+const logoType="__profile.logoUsage__"; // rounded / original / empty
+
+const logo=document.getElementById("logo");
+
+/* Rounded */
+
+if(logoType==="rounded"){
+logo.classList.add("logo-rounded");
+}
+
+/* Original OR Empty → Default 5px */
+
+else{
+logo.style.borderRadius="5px";
+}
+
+
+
+/* Hide Empty Brand */
+
+const brandElement=document.getElementById("autoText");
+const brandBox=document.querySelector(".info");
+
+const brandText=brandElement.textContent.trim();
+
+if(!brandText||brandText.includes("{business_name}")){
+brandBox.style.display="none";
+}
+
+
+
+/* Brand Auto Shrink */
+
+function fitBrandText(){
+
+const text=document.getElementById("autoText");
+const box=document.querySelector(".info");
+
+let maxFont=28;
+let minFont=14;
+
+let fontSize=maxFont;
+
+text.style.fontSize=fontSize+"px";
+
+while(
+text.scrollWidth>box.clientWidth-40
+&& fontSize>minFont
+){
+fontSize--;
+text.style.fontSize=fontSize+"px";
+}
+
+}
+
+
+
+/* Load */
+
+window.onload=function(){
+
+fitBrandText();
+
+};
+
+</script>
+
+
+</body>
+
+</html>

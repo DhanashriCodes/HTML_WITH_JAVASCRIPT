@@ -1,0 +1,207 @@
+<html>
+
+<head>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Fredoka","Noto Sans Devanagari",sans-serif;
+}
+
+#container{
+width:1080px;
+height:1920px;
+position:relative;
+}
+
+/* Background */
+
+#bg-image{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* Logo */
+
+#div-logo{
+position:absolute;
+top:20px;
+right:20px;
+z-index:3;
+}
+
+.logo__profile.logoUsage__{
+width:150px;
+border-radius:5px;
+display:block;
+object-fit:cover;
+}
+
+/* Rounded Logo */
+
+.logo-rounded{
+width:150px;
+height:150px;
+border-radius:150px;
+}
+
+
+/* BUSINESS NAME BOX */
+
+.businessNameBox{
+width:900px;
+height:160px;
+margin:auto;
+position:relative;
+top:1595px;
+overflow:hidden;
+}
+
+#p-businessName{
+width:100%;
+text-align:center;
+font-size:80px;
+color:#1E2A78;
+font-weight:500;
+word-break:break-word;
+line-height:1.1;
+}
+
+
+/* Phone */
+
+#dv-info{
+position:absolute;
+left:50%;
+bottom:378px;
+transform:translateX(-50%);
+background:#ffffff;
+padding:8px 30px;
+border-radius:60px;
+z-index:2;
+}
+
+#p-phone{
+display:flex;
+align-items:center;
+gap:15px;
+font-size:32px;
+font-weight:600;
+color:#000;
+}
+
+#p-phone img{
+width:40px;
+height:40px;
+border-radius:100px;
+border:4px solid #000;
+background:#000;
+display:block;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="container">
+
+<img 
+id="bg-image" 
+src="https://media-zeta.s3.ap-south-1.amazonaws.com/files/20260304/a390c05ba249de97d26bdc3a3728a4f9_QKA7f_1772626972029.png"
+onerror="this.style.display='none'">
+
+
+<div id="div-logo">
+<img
+id="logo"
+class="__profile.logoUsage__"
+src="logo.png"
+onerror="this.style.display='none';">
+</div>
+
+
+<!-- BUSINESS NAME -->
+
+<div class="businessNameBox">
+<p id="p-businessName" class="business-name">
+
+{{getBrandName}}
+
+</p>
+</div>
+
+
+<!-- PHONE -->
+
+<div id="dv-info">
+<p id="p-phone">
+<img
+src="https://ezobooks.in/kfi/file/378990/blCY0LQ"
+onerror="this.style.display='none'">
+
+<span>
+{{getBusinessPhone}}
+</span>
+
+</p>
+</div>
+
+
+</div>
+
+
+<script>
+
+/* Logo Shape Logic */
+
+const logoType="original"; // rounded / original
+
+const logo=document.getElementById("logo");
+
+if(logoType==="rounded"){
+logo.classList.add("logo-rounded");
+}else{
+logo.style.borderRadius="5px";
+}
+
+
+/* BUSINESS NAME AUTO RESIZE */
+
+function fitText(el, max = 80, min = 20) {
+
+let size = max;
+
+el.style.fontSize = size + "px";
+
+while(
+(el.scrollHeight > el.parentElement.clientHeight ||
+el.scrollWidth > el.parentElement.clientWidth)
+&& size > min
+){
+size--;
+el.style.fontSize = size + "px";
+}
+
+}
+
+window.onload = () => {
+
+fitText(document.querySelector(".business-name"),80,30);
+
+};
+
+</script>
+
+
+</body>
+
+</html>
